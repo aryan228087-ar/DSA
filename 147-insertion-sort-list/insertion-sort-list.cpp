@@ -11,24 +11,20 @@
 class Solution {
 public:
     ListNode* insertionSortList(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
+        ListNode* a = new ListNode(0);
+        
         ListNode* temp = head;
 
-        while(temp != NULL) {
+        while(temp != NULL){
             ListNode* next = temp->next;
-
-            ListNode* p = dummy;
-
-            while(p->next != NULL && p->next->val < temp->val) {
-                p = p->next;
+            ListNode* tempa = a;
+            while(tempa->next != NULL && tempa->next->val < temp->val){
+                tempa = tempa->next;
             }
-
-            temp->next = p->next;
-            p->next = temp;
-
+            temp->next = tempa->next;
+            tempa->next = temp;
             temp = next;
         }
-
-        return dummy->next;
+        return a->next;
     }
 };
