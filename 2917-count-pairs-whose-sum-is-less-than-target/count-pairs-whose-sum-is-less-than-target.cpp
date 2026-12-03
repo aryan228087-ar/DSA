@@ -4,10 +4,15 @@ public:
         sort(arr.begin(),arr.end());
         int n = arr.size();
         int count = 0;
-        for(int i=0;i<n-1;i++){
-            for(int j=i+1;j<n;j++){
-                if(arr[i] + arr[j] < target) count++;
+        int lo = 0;
+        int hi = n-1;
+
+        while(lo < hi){
+            if(arr[lo] + arr[hi] < target){
+                count += (hi-lo);
+                lo++;
             }
+            else hi--;
         }
         return count;
     }
