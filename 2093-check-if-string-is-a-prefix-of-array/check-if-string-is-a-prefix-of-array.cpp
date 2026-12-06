@@ -6,8 +6,8 @@ public:
         for(int i=0;i<n;i++){
             str += words[i];
             if(str == s) return true;
+            if(str.size() > s.size()) return false;
         }
-        
         return false;
     }
 };
